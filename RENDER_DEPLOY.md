@@ -1,6 +1,8 @@
 # Deploy Brand Marketers on Render
 
-Your code is correct. If `git status` is clean and the live site still shows **“The portfolio API responded with 404”**, Render is almost certainly serving **only the `dist` folder** (Static Site), not running **`npm start`** (Web Service).
+On a **Static Site**, `npm run build` now writes **`public/api/health`** and **`public/api/portfolio`** into `dist/`, so `/api/health` and `/api/portfolio` return JSON without Node.
+
+For **MongoDB-backed** API and dynamic updates, use a **Web Service** with **`npm start`** instead (see below).
 
 ## Quick check
 
@@ -18,7 +20,7 @@ If those return **404**, the Node/Express server is not running on Render. The s
    - **Service type:** must be **Web Service** (not Static Site).
    - **Connected repo:** `Aarthy63/-BRAND-MARKETERS`, branch **main**.
 3. **Build & deploy**
-   - **Build command:** `npm run render-build`
+   - **Build command:** `npm run render-build` (or at minimum `npm run build` — **not** `vite build` alone)
    - **Start command:** `npm start`
    - **Publish directory:** leave **empty** (do not set `dist` — that turns it into static-only hosting).
 4. **Environment** (optional)

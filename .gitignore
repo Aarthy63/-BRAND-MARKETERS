@@ -1,6 +1,10 @@
 # dependencies
 node_modules/
 
+# Generated static API stubs (rebuilt before each build)
+public/api/health
+public/api/portfolio
+
 # Vite production build
 dist/
 dist-ssr/
