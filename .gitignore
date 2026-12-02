@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# Vite production build
+dist/
+dist-ssr/
+
+# local env and secrets (MONGODB_URI, PORT, NODE_ENV)
+.env
+.env.*
+!.env.example
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# caches and coverage
+.vite/
+.cache/
+coverage/
+*.tsbuildinfo
+
+# OS and editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+*.swp
+*.swo
