@@ -9,7 +9,7 @@ Your code is correct. If `git status` is clean and the live site still shows **â
 | https://brand-marketers.onrender.com/api/health | `{"ok":true}` |
 | https://brand-marketers.onrender.com/api/portfolio | JSON portfolio data |
 
-If those return **404**, the Node/Express server is not running on Render.
+If those return **404**, the Node/Express server is not running on Render. The site still **shows portfolio content** (bundled fallback), but `/api/*` will not work until you switch to a Web Service below.
 
 ## Fix on Render (dashboard)
 

@@ -12,6 +12,20 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import { useScrollUi } from './hooks/useScrollUi.js'
 import { apiUrl } from './config.js'
+import { portfolioFallback } from './portfolioFallback.js'
+
+async function loadPortfolio(signal) {
+  try {
+    const response = await fetch(apiUrl('/api/portfolio'), { signal })
+    if (response.ok) return response.json()
+    console.warn(`[portfolio] API ${response.status}, using bundled content.`)
+    return portfolioFallback
+  } catch (err) {
+    if (err.name === 'AbortError') throw err
+    console.warn('[portfolio] API unavailable, using bundled content.', err)
+    return portfolioFallback
+  }
+}
 
 export default function App() {
   const [data, setData] = useState(null)
@@ -24,11 +38,7 @@ export default function App() {
     setLoading(true)
     setError(null)
 
-    fetch(apiUrl('/api/portfolio'), { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`The portfolio API responded with ${response.status}.`)
-        return response.json()
-      })
+    loadPortfolio(controller.signal)
       .then((json) => {
         setData(json)
         setLoading(false)
