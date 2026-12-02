@@ -49,6 +49,10 @@ if (production) {
   app.use(vite.middlewares)
 }
 
-app.listen(port, '127.0.0.1', () => {
-  console.log(`Brand Marketers running at http://127.0.0.1:${port} (${production ? 'production' : 'development'})`)
+const siteOrigin = (process.env.SITE_URL ?? 'https://brand-marketers.onrender.com').replace(/\/$/, '')
+const host = production ? '0.0.0.0' : '127.0.0.1'
+
+app.listen(port, host, () => {
+  const origin = production ? siteOrigin : `http://127.0.0.1:${port}`
+  console.log(`Brand Marketers running at ${origin} (${production ? 'production' : 'development'})`)
 })

@@ -11,6 +11,7 @@ import Studio from './components/Studio.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import { useScrollUi } from './hooks/useScrollUi.js'
+import { apiUrl } from './config.js'
 
 export default function App() {
   const [data, setData] = useState(null)
@@ -23,7 +24,7 @@ export default function App() {
     setLoading(true)
     setError(null)
 
-    fetch('/api/portfolio', { signal: controller.signal })
+    fetch(apiUrl('/api/portfolio'), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`The portfolio API responded with ${response.status}.`)
         return response.json()
