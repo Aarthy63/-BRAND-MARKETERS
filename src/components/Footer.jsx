@@ -1,4 +1,5 @@
 import { EMAIL, INSTAGRAM } from '../config.js'
+import BrandLogo from './BrandLogo.jsx'
 
 export default function Footer({ services }) {
   const firstColumn = services.slice(0, 5)
@@ -9,14 +10,7 @@ export default function Footer({ services }) {
       <div className="shell footer-grid">
         <div className="footer-brand">
           <a className="brand" href="#top" aria-label="Brand Marketers — back to top">
-            <span className="brand-mark" aria-hidden="true">
-              B
-              <span className="brand-dot" />
-            </span>
-            <span className="brand-type">
-              <span className="brand-type-top">BRAND</span>
-              <span className="brand-type-bottom">MARKETERS</span>
-            </span>
+            <BrandLogo className="brand-logo brand-logo--footer" loading="lazy" />
           </a>
           <p>Brand &amp; growth studio.<br />Ideate. Innovate. Create.</p>
         </div>

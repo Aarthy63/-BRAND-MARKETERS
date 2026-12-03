@@ -134,8 +134,22 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
   flex: none;
+  padding-block: 6px;
+  line-height: 0;
+}
+
+.brand-logo {
+  display: block;
+  height: 52px;
+  width: auto;
+  max-width: min(156px, 42vw);
+  object-fit: contain;
+}
+
+.brand-logo--footer {
+  height: 56px;
+  max-width: 168px;
 }
 
 .brand-mark {
@@ -1769,9 +1783,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 @media (max-width: 560px) {
   :root { --header-h: 70px; }
 
-  .brand-type-top { font-size: 17px; }
-  .brand-type-bottom { font-size: 7.5px; letter-spacing: 0.3em; }
-  .brand-mark { width: 36px; height: 36px; font-size: 21px; }
+  .brand-logo { height: 44px; max-width: 132px; }
+  .brand-logo--footer { height: 48px; max-width: 140px; }
 
   .header-actions .btn--sm { display: none; }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { INSTAGRAM } from '../config.js'
+import BrandLogo from './BrandLogo.jsx'
 
 const links = [
   { href: '#services', spy: 'services', label: 'Services' },
@@ -44,14 +45,7 @@ export default function Header() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} id="top">
       <div className="shell header-inner">
         <a className="brand" href="#top" aria-label="Brand Marketers — home">
-          <span className="brand-mark" aria-hidden="true">
-            B
-            <span className="brand-dot" />
-          </span>
-          <span className="brand-type">
-            <span className="brand-type-top">BRAND</span>
-            <span className="brand-type-bottom">MARKETERS</span>
-          </span>
+          <BrandLogo className="brand-logo" />
         </a>
 
         <nav className={`nav${open ? ' is-open' : ''}`} id="nav" aria-label="Primary">

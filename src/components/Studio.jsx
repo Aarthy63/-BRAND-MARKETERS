@@ -29,7 +29,7 @@ export default function Studio({ studio }) {
         </div>
 
         <div className="studio-card">
-          <img src="/logo.webp" alt="Brand Marketers logo" width="640" height="640" loading="lazy" />
+          <img src="/logo.png" alt="Brand Marketers logo" width="492" height="442" loading="lazy" className="studio-logo" />
           <div className="studio-card-foot">
             <span>Ideate · Innovate · Create</span>
             <span aria-hidden="true">✳</span>

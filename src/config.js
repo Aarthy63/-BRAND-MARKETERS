@@ -1,4 +1,6 @@
 export const SITE_URL = 'https://brand-marketers.onrender.com'
+export const LOGO_FULL = '/logo.png'
+export const LOGO_ICON = '/logo-icon.png'
 export const INSTAGRAM = 'https://www.instagram.com/thebrandmarketers'
 export const EMAIL = 'hello@thebrandmarketers.com'
 
